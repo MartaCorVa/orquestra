@@ -1,0 +1,10 @@
+# Ignore cloned repositories
+orquestra-backend/
+orquestra-frontend/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
