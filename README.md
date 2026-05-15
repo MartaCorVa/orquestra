@@ -14,9 +14,15 @@ This repository contains the **full system setup**, including:
 
 Make sure the following tools are installed:
 
-- Docker
-- Docker Compose
+- Docker Desktop 4.x or higher (or Docker Engine + Docker Compose v2)
+- Docker Compose v2
 - Git
+
+The project was developed and tested using:
+
+- Python 3.11
+- Node.js 22
+- PostgreSQL 16
 
 ---
 
@@ -77,6 +83,33 @@ Once the application is running:
 
 ---
 
+## 👤 Initial Seed Data
+
+The database is automatically seeded on startup with demo data, including:
+
+- Users
+- Employees
+- Contracts
+- Schedules
+- Shifts
+- Assignments
+
+The following administrator account can be used to access the application:
+
+```text
+Email: admin@orquestra.com
+Password: admin123
+```
+
+The following employee account can be used to access the application:
+
+```text
+Email: marta@orquestra.com
+Password: user123
+```
+
+---
+
 ## 🧱 Project Structure
 
 ```
@@ -90,20 +123,21 @@ orquestra/
 
 ---
 
-## ⚙️ Configuration
+## 🔐 Environment Variables
 
-The backend uses environment variables defined in:
+The backend requires a `.env` file inside:
 
-```
+```bash
 orquestra-backend/.env
 ```
 
-Key variables include:
+An example configuration file is provided:
 
-- `DATABASE_URL`
-- `SECRET_KEY`
-- `ALGORITHM`
-- `ACCESS_TOKEN_EXPIRE_MINUTES`
+```bash
+orquestra-backend/.env.example
+```
+
+Copy the example file and adjust the values if necessary before starting the application.
 
 ---
 
@@ -118,8 +152,33 @@ Key variables include:
 ## 🧪 Notes
 
 - The system is fully containerized and can be executed on any machine with Docker installed
-- No manual dependency installation (Node, Python, etc.) is required
+- All dependencies are isolated inside Docker containers
+- No manual installation of Python, Node.js or PostgreSQL is required
 - The application follows a client-server architecture using a REST API
+
+---
+
+## 🛑 Stop the Application
+
+To stop all running containers:
+
+```bash
+docker compose down
+```
+
+---
+
+## ⚠️ Troubleshooting
+
+If ports `5173` or `8000` are already in use, stop the conflicting services or modify the exposed ports in `docker-compose.yml`.
+
+If Docker containers were previously created, rebuild them using:
+
+```bash
+docker compose up --build
+```
+
+This will rebuild the containers and refresh the application environment.
 
 ---
 
@@ -127,6 +186,8 @@ Key variables include:
 
 - Backend repository: https://github.com/MartaCorVa/orquestra-backend
 - Frontend repository: https://github.com/MartaCorVa/orquestra-frontend
+
+---
 
 ## 🎯 Academic Context
 
